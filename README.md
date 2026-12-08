@@ -1,8 +1,8 @@
-# Heaven — luxury stays marketplace
+# Davistay — luxury stays marketplace
 
 A premium vacation-rental website: browse and filter hand-picked homes, view a listing, pick dates on a live availability calendar, check out, and manage trips. Hosts get a landing page with an earnings estimator, a dashboard, and a listing wizard.
 
-> "Heaven" is a placeholder name. Change it in one place: `src/brand.ts`.
+> The brand name lives in one place: `src/brand.ts`. Cloudflare resource names (`heaven`, `heaven-db`, `heaven-media`) and the `heaven_session` cookie keep their original names so deploys and data keep working.
 
 ## Run it
 

@@ -1,5 +1,5 @@
 /**
- * Heaven API on Cloudflare Workers.
+ * Davistay API on Cloudflare Workers.
  *
  * - Static site: everything that is not /api/* or /media/* is served from ./dist by the ASSETS binding.
  * - D1 (DB): accounts, sessions, host listings, bookings, wishlist, messages.

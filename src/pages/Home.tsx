@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
-import SearchBar from '../components/SearchBar'
 import ListingCard from '../components/ListingCard'
 import PopCard from '../components/PopCard'
+import StageHero from '../components/StageHero'
 import { Img } from '../components/ui'
 import { CATEGORIES, img } from '../data/listings'
 import { GUIDES } from '../data/destinations'
 import { useStore } from '../lib/store'
 import { cx, money } from '../lib/utils'
-import { BRAND, HERO_VIDEO } from '../brand'
 
 const QUOTES = [
   { text: 'We arrived to the lamps already lit and a note telling us which cove to swim in before breakfast.', who: 'Charlotte', where: 'Villa Aurélia, Antibes' },
@@ -34,7 +33,6 @@ export default function Home() {
   const [hover, setHover] = useState<string | null>(null)
 
   const ranked = [...listings].sort((a, b) => b.rating - a.rating)
-  const cover = ranked.find((l) => l.city === 'Antibes') ?? ranked[0]
   const stays = (cat ? ranked.filter((l) => l.category === cat) : ranked).slice(0, 7)
   const feature = GUIDES.find((g) => g.slug === 'kyoto')!
   const featureStay = listings.find((l) => l.city === feature.city)
@@ -51,29 +49,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Cover */}
-      <section className="container cover">
-        <div className="cover__frame">
-          <Img className="cover__bg" src={img('1600607687939-ce8a6c25118c', 2400)} alt={`${cover.title}, ${cover.city}`} />
-          {HERO_VIDEO && <video className="hero__video" src={HERO_VIDEO} autoPlay muted loop playsInline aria-hidden="true" />}
-          <div className="cover__scrim" />
-          <div className="cover__meta" aria-hidden="true">
-            <span>Stays / Places / People</span>
-            <span>Volume 01</span>
-            <span>Winter 2026</span>
-          </div>
-          <div className="cover__inner">
-            <span className="cover__kicker">{GUIDES.length} places · every home visited in person</span>
-            <h1 className="cover__word">{BRAND}</h1>
-            <Link to="/stays" className="pill-cta">
-              Find your stay <span className="pill-cta__chip"><Icon name="arrow" size={16} /></span>
-            </Link>
-          </div>
-          <div className="cover__search">
-            <SearchBar />
-          </div>
-        </div>
-      </section>
+      <StageHero />
 
       {/* Intro + curved carousel */}
       <section className="container intro">

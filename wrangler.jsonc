@@ -2,7 +2,7 @@
   // Cloudflare Workers: static site from ./dist plus the API in worker/index.ts.
   // Build: `npm run build`, deploy: `npx wrangler deploy` (Workers Builds runs both on every push to main).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "heaven",
+  "name": "davistay",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
   "observability": { "enabled": true },

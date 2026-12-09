@@ -18,7 +18,7 @@ npm run dev:cf            # full stack (site + API + local D1/R2), http://localh
 
 | Piece | Cloudflare product | Name |
 | --- | --- | --- |
-| Website + API | Workers (static assets + `worker/index.ts`) | `heaven` |
+| Website + API | Workers (static assets + `worker/index.ts`) | `davistay` |
 | Database | D1 | `heaven-db` (bindings in `wrangler.jsonc`) |
 | Host photos | R2 | `heaven-media`, served at `/media/<key>` |
 
@@ -40,8 +40,8 @@ How a paid booking works:
 
 Setup (do it in test mode first):
 1. Apply the schema change once: `npm run db:migrate`. This runs `migrations/0002_payments.sql`.
-2. In Stripe → Developers → API keys, copy the secret key (`sk_test_…`). In Cloudflare → Workers & Pages → heaven → Settings → Variables and Secrets, add it as a **Secret** named `STRIPE_SECRET_KEY`.
-3. In Stripe → Developers → Webhooks, add the endpoint `https://heaven.skynovaagency.workers.dev/api/stripe/webhook` with these events:
+2. In Stripe → Developers → API keys, copy the secret key (`sk_test_…`). In Cloudflare → Workers & Pages → davistay → Settings → Variables and Secrets, add it as a **Secret** named `STRIPE_SECRET_KEY`.
+3. In Stripe → Developers → Webhooks, add the endpoint `https://davistay.skynovaagency.workers.dev/api/stripe/webhook` with these events:
    - `checkout.session.completed`
    - `checkout.session.expired`
    - `checkout.session.async_payment_succeeded`
@@ -85,4 +85,4 @@ Not built yet:
 - Photos load from Unsplash. If one fails, a warm gradient placeholder is shown.
 - SPA routing: `wrangler.jsonc` (Cloudflare).
 
-Deploys to Cloudflare Workers (project "heaven") on every push to `main`.
+Deploys to Cloudflare Workers (project "davistay") on every push to `main`.
